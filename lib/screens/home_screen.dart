@@ -1,10 +1,10 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import '../data/destinations_data.dart';
+import '../widgets/destination_card.dart';
 
 // Écran d'accueil de MarocTrip
-// Pour l'instant, il affiche juste la liste des villes.
-// On ajoutera les photos et le design juste après.
+// Il affiche la liste des destinations avec leurs photos
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -16,28 +16,15 @@ class HomeScreen extends StatelessWidget {
         title: const Text('MarocTrip'),
       ),
 
-      // Corps de l'écran : liste défilante des destinations
+      // Liste défilante des cartes destinations
       body: ListView.builder(
-        // Nombre de villes à afficher
+        // Nombre de villes
         itemCount: destinations.length,
 
-        // Construction de chaque ligne de la liste
+        // Une carte par ville
         itemBuilder: (context, index) {
-          // La ville à cette position
-          final destination = destinations[index];
-
-          return ListTile(
-            // Icône à gauche
-            leading: const Icon(Icons.place),
-
-            // Nom de la ville
-            title: Text(destination.nom),
-
-            // Région + note en dessous
-            subtitle: Text('${destination.region} • ⭐ ${destination.note}'),
-
-            // Prix à droite
-            trailing: Text('${destination.prixParJour} MAD/jour'),
+          return DestinationCard(
+            destination: destinations[index],
           );
         },
       ),
